@@ -2,14 +2,19 @@ typedef struct
 {
     char nombre[20];
     int id;
-    float calificacion;
+    
 }Materia;
+
+typedef struct{
+    float calificacion;
+    Materia materia;
+}Calificacion;
 
 typedef struct{
     char nombre[20];
     int id;
     int numMat;
-    Materia materias[5];
+    Calificacion calificaciones[5];
     int activo;
 }Estudiante;
 
@@ -24,4 +29,9 @@ int leerEstudiantes(Estudiante *estudiantes);
 int getEstudianteById(Estudiante *estudiante, int id);
 void agregarMateriasEstudiante(int id);
 void actualizarEstudiante(Estudiante *estudiante, int posicion);
+void registrarMateria();
+void mostrarMaterias(Materia *materias);
+void guardarMateria(Materia *materia);
+int leerMaterias(Materia *materias);
+void calificarMateriasEstudiante(int id);
 
